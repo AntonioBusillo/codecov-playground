@@ -52,6 +52,15 @@ func TestClampInsideAndOutside(t *testing.T) {
 	}
 }
 
+func TestSignNegativeAndZero(t *testing.T) {
+	if got := Sign(-5); got != -1 {
+		t.Fatalf("Sign(-5) = %d, want -1", got)
+	}
+	if got := Sign(0); got != 0 {
+		t.Fatalf("Sign(0) = %d, want 0", got)
+	}
+}
+
 func TestIsPrime(t *testing.T) {
 	cases := map[int]bool{
 		0:  false,

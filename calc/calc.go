@@ -45,6 +45,18 @@ func Clamp(v, min, max int) int {
 	return v
 }
 
+// Sign returns -1, 0 or 1 for the sign of n.
+func Sign(n int) int {
+	switch {
+	case n < 0:
+		return -1
+	case n > 0:
+		return 1
+	default:
+		return 0
+	}
+}
+
 // IsPrime reports whether n is prime.
 func IsPrime(n int) bool {
 	if n < 2 {
