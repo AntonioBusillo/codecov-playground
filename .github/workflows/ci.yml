@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  unit:
+    name: unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Test with coverage
+        run: go test -covermode=atomic -coverpkg=./... -coverprofile=coverage-unit.out ./...
+
+      - name: Upload unit coverage
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: coverage-unit.out
+          flags: unit
+          use_oidc: true
+          fail_ci_if_error: false
+          verbose: true
+
+  integration:
+    name: integration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Test integration with coverage
+        run: go test -tags=integration -covermode=atomic -coverpkg=./... -coverprofile=coverage-integration.out ./integration/...
+
+      - name: Upload integration coverage
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          files: coverage-integration.out
+          flags: integration
+          use_oidc: true
+          fail_ci_if_error: false
+          verbose: true

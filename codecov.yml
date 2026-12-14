@@ -1,0 +1,40 @@
+coverage:
+  precision: 2
+  round: down
+  range: "40...90"
+
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+comment:
+  layout: "header, diff, flags, components"
+  behavior: default
+  require_changes: false
+
+flags:
+  unit:
+    carryforward: true
+  integration:
+    carryforward: true
+
+component_management:
+  individual_components:
+    - component_id: calc
+      name: calc
+      flag_regexes: ['^unit$', '^integration$']
+      paths: [calc/**]
+
+    - component_id: textutil
+      name: textutil
+      flag_regexes: ['^unit$']
+      paths: [textutil/**]
+
+    - component_id: store
+      name: store
+      flag_regexes: ['^unit$', '^integration$']
+      paths: [internal/store/**]
