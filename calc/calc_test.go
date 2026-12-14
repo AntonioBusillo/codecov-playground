@@ -52,6 +52,15 @@ func TestClampInsideAndOutside(t *testing.T) {
 	}
 }
 
+func TestAbs(t *testing.T) {
+	if got := Abs(-7); got != 7 {
+		t.Fatalf("Abs(-7) = %d, want 7", got)
+	}
+	if got := Abs(7); got != 7 {
+		t.Fatalf("Abs(7) = %d, want 7", got)
+	}
+}
+
 func TestSignNegativeAndZero(t *testing.T) {
 	if got := Sign(-5); got != -1 {
 		t.Fatalf("Sign(-5) = %d, want -1", got)

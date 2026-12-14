@@ -45,6 +45,14 @@ func Clamp(v, min, max int) int {
 	return v
 }
 
+// Abs returns the absolute value of n.
+func Abs(n int) int {
+	if n < 0 {
+		return -n
+	}
+	return n
+}
+
 // Sign returns -1, 0 or 1 for the sign of n.
 func Sign(n int) int {
 	switch {
